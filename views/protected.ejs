@@ -1,0 +1,87 @@
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área Protegida</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #28a745;
+            text-align: center;
+        }
+        .welcome {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #c3e6cb;
+        }
+        .user-info {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Área Protegida</h1>
+        
+        <div class="welcome">
+            <strong>¡Bienvenido!</strong> Has accedido exitosamente al área protegida.
+        </div>
+
+        <% if (typeof user !== 'undefined') { %>
+            <div class="user-info">
+                <h3>Información del Usuario:</h3>
+                <p><strong>ID:</strong> <%= user.id %></p>
+                <p><strong>Usuario:</strong> <%= user.username %></p>
+                <p><strong>Email:</strong> <%= user.email %></p>
+            </div>
+        <% } %>
+
+        <div class="actions">
+            <p>Esta es una página que solo pueden ver los usuarios autenticados.</p>
+            <br>
+            <a href="/logout" class="logout-btn">Cerrar Sesión</a>
+        </div>
+    </div>
+</body>
+</html>
+
+

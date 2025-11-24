@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Sistema de Autenticación</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .description {
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        .features {
+            margin-top: 40px;
+            text-align: left;
+        }
+        .feature {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 <%= title %> </h1>
+        
+        <div class="description">
+            <p><%= message %></p>
+        </div>
+
+        <div class="buttons">
+            <a href="/login" class="btn btn-primary">Iniciar Sesión</a>
+            <a href="/register" class="btn btn-success">Registrarse</a>
+        </div>
+
+        <div class="features">
+            <h3>Características del sistema:</h3>
+            <div class="feature">
+                <strong>Registro seguro:</strong> Contraseñas hasheadas con bcrypt
+            </div>
+            <div class="feature">
+                <strong>Validaciones:</strong> Email válido y contraseñas seguras
+            </div>
+            <div class="feature">
+                <strong>Sesiones:</strong> Manejo de sesiones con cookies seguras
+            </div>
+            <div class="feature">
+                <strong>Área protegida:</strong> Solo accesible para usuarios autenticados
+            </div>
+        </div>
+    </div>
+</body>
+</html>
