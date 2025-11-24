@@ -1,14 +1,15 @@
 import express from 'express';
-import { PORT } from './config.js';
+import { PORT, JWT_SECRET, NODE_ENV } from './config.js';
 import { UserRepository } from './user-repository.js';
 import jwt from 'jsonwebtoken';
 import cookieParser from 'cookie-parser';
 import { JWT_SECRET } from './config.js';
+import morgan from 'morgan';
 
 const app = express();
 
 app.set('view engine', 'ejs');
-
+app.use(morgan('combined')); // Logs de todas las peticiones
 
 // middleware para parsear JSON y formularios HTML
 app.use(express.json());
@@ -133,7 +134,23 @@ app.post('/token', (req, res) => {
     res.send('esto es un token');
 });
 
+// Manejo de errores 404
+app.use((req, res) => {
+    res.status(404).render('404', { 
+        message: 'Página no encontrada' 
+    });
+});
+
+// Manejo de errores generales
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).render('error', { 
+        message: NODE_ENV === 'production' 
+            ? 'Error del servidor' 
+            : err.message 
+    });
+});
 
 app.listen(PORT, () => {
     console.log(`Example app listening at http://localhost:${PORT}`);
-}); 
+});
